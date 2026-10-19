@@ -374,7 +374,7 @@ export default function Home() {
             </p>
             <br />
             <p className="text-lg leading-relaxed dark:text-gray-300">
-              My research interests lie in the intersection of{" "}
+              My research interests lie at the intersection of{" "}
               <a href="#research-interests" className={inlineLinkClass}>
                 Trustworthy AI and Computer Security
               </a>
@@ -728,7 +728,7 @@ export default function Home() {
               Services
             </h2>
             <ul className="list-disc space-y-1 pl-6 text-lg leading-relaxed text-gray-900 dark:text-gray-100">
-              <li>Reviewer: COLM 2026, AAAI 2027, ARR August 2026</li>
+              <li>Reviewer: COLM 2026, AAAI 2027, ARR August 2026, ICLR 2027</li>
               <li>
                 <a
                   href="https://mp.weixin.qq.com/s/ZLxwiBmkNFybyzaOxEeudg"
