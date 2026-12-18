@@ -75,6 +75,22 @@ function GitHubRepoStars({ url }: { url: string }) {
 
 const newsItems: NewsItem[] = [
   {
+    date: "2026.12:",
+    content: (
+      <>
+        Happy to share that my first-author paper{" "}
+        <a href="https://baichengdanny.github.io/latentshield/" className={inlineLinkClass} target="_blank" rel="noopener noreferrer">
+          LatentShield
+        </a>{" "}
+        got accepted by{" "}
+        <a href="https://iclr.cc/Conferences/2027" className={inlineLinkClass} target="_blank" rel="noopener noreferrer">
+          ICLR 2027
+        </a>
+        ! See you again in San Francisco! 🎉
+      </>
+    ),
+  },
+  {
     date: "2026.08:",
     content: (
       <>
@@ -154,6 +170,21 @@ const newsItems: NewsItem[] = [
 ];
 
 const publications: Publication[] = [
+  {
+    id: "latentshield-2026",
+    title: "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+    authors: "Baicheng Chen*, Anirudh Satheesh*, Lingzhi Yuan, Drew Gjerstad, Andrew Mendez, Ami Britti Antoni Gnanaraj, Mingyu Kang, Benjamin Leinwand, Andrew Adams Schoen, Furong Huang",
+    venue: "ICLR 2027",
+    teaserImage: "/image/papers/latentshield-2027.png",
+    teaserImageAlt: "LatentShield overview figure",
+    description: "LatentShield makes latent multi-agent collaboration monitorable.",
+    abstract: "Latent communication lets language-model agents exchange continuous representations directly, but removes the textual handoffs inspected by conventional text-based monitors. We introduce **LatentShield**, which combines a two-scale communication architecture with safety monitoring at decision boundaries. Rather than propagate latent states through an entire agent graph, we partition the workflow into Multi-Agent Decision Units (MDUs): agents communicate in latent space within each MDU, while only token-space messages cross MDU boundaries. Each MDU ends at a designated decision node. Immediately before that node generates the unit's token output, LatentShield reads the contributor latent trajectory and predicts the risk of harmful compliance. A trainable readout applies learned-query attention to pool the variable-length trajectory and uses an MLP aligner to map the pooled representation into the hidden space of a frozen Llama Guard, without decoding the intermediate communication to text. If the risk score exceeds a validation-selected threshold, LatentShield adds a safety instruction before generation. Across the five backbones, LatentShield achieves the lowest mean failure rate among the evaluated latent-monitoring methods while retaining competitive benign utility overall. On Qwen3-4B, it reduces mean failure rate by 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure also transfers without retraining to the evaluated unseen MDU sizes and communication graphs. We further evaluate adaptive prompt-injection attacks and agentic workflows. Together, these results support decision-boundary monitoring as a practical safety interface for latent multi-agent systems.",
+    links: {
+      paper: "https://arxiv.org/pdf/2612.12681",
+      project: "https://baichengdanny.github.io/latentshield/",
+      code: { url: "https://github.com/umd-huang-lab/LatentShield" },
+    },
+  },
   {
     id: "crebench-2026",
     title: "CREBench: Evaluating Large Language Models in Cryptographic Binary Reverse Engineering",
@@ -461,12 +492,12 @@ export default function Home() {
                 ]{" "}
                 [
                 <a
-                  href="https://arxiv.org/pdf/2608.21544"
+                  href="https://baichengdanny.github.io/latentshield/"
                   className={inlineLinkClass}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  ATU
+                  LatentShield
                 </a>
                 ]
               </li>
@@ -509,7 +540,7 @@ export default function Home() {
 
             <div className="space-y-10">
             {publications.map((pub) => (
-              <div key={pub.id} className="flex flex-col sm:flex-row sm:items-start gap-4">
+              <div key={pub.id} className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex-1 min-w-0">
                 {/* Authors */}
                 <p
