@@ -540,7 +540,8 @@ export default function Home() {
 
             <div className="space-y-10">
             {publications.map((pub) => (
-              <div key={pub.id} className="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div key={pub.id}>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex-1 min-w-0">
                 {/* Authors */}
                 <p
@@ -654,13 +655,6 @@ export default function Home() {
                     </button>
                   )}
                 </div>
-
-                {/* Expanded abstract */}
-                {expandedAbstracts.has(pub.id) && pub.abstract && (
-                  <div className="mt-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm leading-relaxed text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
-                    {renderMarkdownBold(pub.abstract)}
-                  </div>
-                )}
                 </div>
 
                 {pub.teaserImage && (
@@ -684,6 +678,14 @@ export default function Home() {
                         className="w-full h-auto rounded-md border border-gray-200 dark:border-gray-700 shadow-sm transition-transform hover:scale-[1.02]"
                       />
                     </button>
+                  </div>
+                )}
+              </div>
+
+                {/* Expanded abstract */}
+                {expandedAbstracts.has(pub.id) && pub.abstract && (
+                  <div className="mt-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg text-sm leading-relaxed text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                    {renderMarkdownBold(pub.abstract)}
                   </div>
                 )}
               </div>
