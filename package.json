@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "NODE_OPTIONS='--no-experimental-webstorage' next dev -H 0.0.0.0",
-    "build": "NODE_OPTIONS='--no-experimental-webstorage' DISABLE_ESLINT_PLUGIN=true next build",
-    "start": "NODE_OPTIONS='--no-experimental-webstorage' next start",
+    "dev": "next dev -H 0.0.0.0 --turbopack",
+    "build": "DISABLE_ESLINT_PLUGIN=true next build",
+    "start": "next start",
     "lint": "bunx tsc --noEmit && bunx biome lint --write",
     "format": "bunx biome format --write"
   },
